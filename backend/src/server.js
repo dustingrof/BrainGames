@@ -24,7 +24,7 @@ app.use(
   }),
 );
 
-const SESSION_COOKIE = "survivor_session";
+const SESSION_COOKIE = "puzzle_trainer_session";
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
@@ -223,12 +223,8 @@ app.get("/daily-goal", requireSession, (req, res) => {
 
 app.post("/daily-goal", requireSession, (req, res) => {
   const targetCount = Number(req.body?.targetCount);
-  const difficulty = String(req.body?.difficulty || "").toLowerCase();
   if (![1, 2, 3, 4, 5].includes(targetCount)) {
     return res.status(400).json({ error: "targetCount must be between 1 and 5." });
-  }
-  if (!["easy", "medium", "hard"].includes(difficulty)) {
-    return res.status(400).json({ error: "difficulty must be easy, medium, or hard." });
   }
 
   const today = getToday();
@@ -236,7 +232,7 @@ app.post("/daily-goal", requireSession, (req, res) => {
     user_id: req.sessionUser.id,
     date: today,
     target_count: targetCount,
-    difficulty,
+    difficulty: "standard",
     completed_count: 0,
     day_completed: 0,
   });
@@ -247,24 +243,20 @@ app.post("/daily-goal", requireSession, (req, res) => {
 
 app.post("/puzzle-complete", requireSession, (req, res) => {
   const puzzleType = String(req.body?.puzzleType || "");
-  const difficulty = String(req.body?.difficulty || "").toLowerCase();
   const elapsedSeconds = Number(req.body?.elapsedSeconds || 0);
   const moves = Number(req.body?.moves || 0);
+  const resultDifficulty = "standard";
 
   if (!["sliding-tile", "tangram", "word-scramble"].includes(puzzleType)) {
     return res.status(400).json({ error: "Unknown puzzle type." });
   }
-  if (!["easy", "medium", "hard"].includes(difficulty)) {
-    return res.status(400).json({ error: "Invalid difficulty." });
-  }
-
   const today = getToday();
   const now = dayjs().toISOString();
   insertPuzzleResultStmt.run(
     req.sessionUser.id,
     today,
     puzzleType,
-    difficulty,
+    resultDifficulty,
     Math.max(0, Math.floor(elapsedSeconds)),
     Math.max(0, Math.floor(moves)),
     now,
@@ -276,7 +268,7 @@ app.post("/puzzle-complete", requireSession, (req, res) => {
       user_id: req.sessionUser.id,
       date: today,
       target_count: 1,
-      difficulty,
+      difficulty: resultDifficulty,
       completed_count: 0,
       day_completed: 0,
     });

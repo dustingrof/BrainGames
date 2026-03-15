@@ -1,6 +1,6 @@
-# Survivor Puzzle Trainer
+# Island Puzzle Trainer
 
-Mobile-first web trainer with three Survivor-style puzzle games:
+Mobile-first web trainer with three puzzle games:
 
 - Sliding Tile
 - Tangram
@@ -45,13 +45,31 @@ npm run dev
 
 Frontend defaults to `http://localhost:5173` and backend defaults to `http://localhost:4000`.
 
+### Run both with PM2 (optional)
+
+You can run backend and frontend together with [PM2](https://pm2.keymetrics.io/) (same process manager used on Cloudways):
+
+```bash
+# From repo root, after installing deps in backend/ and frontend/
+npm install -g pm2    # or use npx pm2
+pm2 start ecosystem.config.cjs
+```
+
+Then open **http://localhost:5173**. Useful commands:
+
+- `pm2 logs` – stream both logs
+- `pm2 stop all` – stop backend and frontend
+- `pm2 restart all` – restart both
+
+On Cloudways you’d typically run only the backend with PM2 and serve the frontend as static files (no PM2 for the frontend there).
+
 ## API overview
 
 - `POST /auth` - create/get user by username and create session cookie
 - `POST /logout` - clear active session
 - `GET /me` - current user + streak info
 - `GET /daily-goal` - today goal for signed-in user
-- `POST /daily-goal` - set today goal (`targetCount`, `difficulty`)
+- `POST /daily-goal` - set today goal (`targetCount`)
 - `POST /puzzle-complete` - report puzzle completion and update progress/streak
 
 ## Cloudways deployment guide

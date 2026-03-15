@@ -1,9 +1,9 @@
 :root {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
   line-height: 1.4;
   font-weight: 400;
-  color: #0f172a;
-  background: #f1f5f9;
+  color: #1f2418;
+  background: #e6dfc4;
 }
 
 * {
@@ -13,7 +13,10 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #f1f5f9;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 240, 190, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(89, 135, 95, 0.25), transparent 30%),
+    #d8cfad;
 }
 
 a {
@@ -31,9 +34,9 @@ select {
   max-width: 720px;
   margin: 0 auto;
   min-height: 100vh;
-  background: #fff;
-  border-left: 1px solid #e2e8f0;
-  border-right: 1px solid #e2e8f0;
+  background: #f4edcf;
+  border-left: 1px solid #c4b78a;
+  border-right: 1px solid #c4b78a;
 }
 
 .app {
@@ -45,8 +48,9 @@ select {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  background: #fff;
+  border-bottom: 1px solid #bfaa67;
+  background: linear-gradient(180deg, #6f7b43 0%, #5b6737 100%);
+  color: #fdf7e0;
   position: sticky;
   top: 0;
   z-index: 5;
@@ -54,7 +58,7 @@ select {
 
 .topbar p {
   margin: 0.25rem 0 0;
-  color: #475569;
+  color: #f5eecf;
 }
 
 .nav {
@@ -62,8 +66,8 @@ select {
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: #d6bb79;
+  border-bottom: 1px solid #b8964d;
 }
 
 .nav a {
@@ -73,8 +77,8 @@ select {
 }
 
 .nav a.active {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #8f5c2a;
+  color: #fff6df;
   font-weight: 600;
 }
 
@@ -94,10 +98,11 @@ select {
 }
 
 .card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #ccb77c;
   border-radius: 0.75rem;
   padding: 0.9rem;
-  background: #fff;
+  background: #fff9e8;
+  box-shadow: 0 2px 8px rgba(88, 72, 35, 0.1);
 }
 
 .button-link,
@@ -106,27 +111,28 @@ button {
   align-items: center;
   justify-content: center;
   border-radius: 0.625rem;
-  border: 1px solid #1d4ed8;
-  background: #1d4ed8;
-  color: #fff;
+  border: 1px solid #6d451f;
+  background: #8f5c2a;
+  color: #fff6e8;
   min-height: 44px;
   padding: 0.5rem 1rem;
   cursor: pointer;
 }
 
 .button-link.secondary {
-  border-color: #cbd5e1;
-  background: #fff;
-  color: #0f172a;
+  border-color: #b8a069;
+  background: #f7edcd;
+  color: #3b3320;
 }
 
 input,
 select {
   width: 100%;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #b8a069;
   border-radius: 0.625rem;
   padding: 0.625rem 0.75rem;
   min-height: 44px;
+  background: #fffdf5;
 }
 
 .grid {
@@ -138,18 +144,18 @@ select {
   min-height: 56px;
   font-weight: 700;
   border-radius: 0.5rem;
-  border: 1px solid #cbd5e1;
-  background: #e2e8f0;
-  color: #0f172a;
+  border: 1px solid #b59a56;
+  background: #f1dd9e;
+  color: #3f3114;
 }
 
 .tile.empty {
-  background: #f8fafc;
+  background: #f8f0d2;
   border-style: dashed;
 }
 
 .success {
-  color: #15803d;
+  color: #2f6b37;
   font-weight: 600;
 }
 
@@ -162,13 +168,13 @@ select {
 
 .error,
 .error-banner {
-  color: #b91c1c;
+  color: #7a1f1f;
 }
 
 .error-banner {
   padding: 0.5rem 1rem;
   margin: 0;
-  background: #fee2e2;
+  background: #f4d6bf;
 }
 
 .modal-backdrop {
@@ -182,11 +188,12 @@ select {
 
 .modal {
   width: min(420px, 100%);
-  background: #fff;
+  background: #fff8e1;
   border-radius: 0.75rem;
   padding: 1rem;
   display: grid;
   gap: 0.75rem;
+  border: 1px solid #ccb77c;
 }
 
 .tangram-layout {
@@ -204,15 +211,15 @@ select {
 }
 
 .slot {
-  border: 1px dashed #94a3b8;
+  border: 1px dashed #9d8450;
   border-radius: 0.5rem;
   padding: 0.65rem;
   min-height: 60px;
-  background: #f8fafc;
+  background: #f8f0d2;
 }
 
 .slot.matched {
   border-style: solid;
-  border-color: #16a34a;
-  background: #f0fdf4;
+  border-color: #2f6b37;
+  background: #e8f2de;
 }
